@@ -33,3 +33,40 @@ Checking MCP server health...
 
 kubernetes-mcp-server: npx -y kubernetes-mcp-server@latest --read-only - ✓ Connected
 ```
+
+## Start using claude
+```bash
+claude
+```
+
+## TODO
+Create a MCP that can be use by other LLMs than Claude (Code).
+>  Solution: mcphost
+
+  https://github.com/mark3labs/mcphost does exactly this:
+
+  # Install
+  go install github.com/mark3labs/mcphost@latest
+
+  # Or download binary from releases
+
+  Create ~/.mcp.json:
+  {
+    "mcpServers": {
+      "kubernetes": {
+        "command": "npx",
+        "args": ["-y", "kubernetes-mcp-server"],
+        "env": {
+          "KUBECONFIG": "/path/to/mcp-viewer.kubeconfig"
+        }
+      }
+    }
+  }
+
+  Run:
+  mcphost -m ollama:llama3
+
+  It automatically:
+  - Discovers all tools from the MCP server (pods_list, namespaces_list, etc.)
+  - Converts them to Ollama-compatible function calling format
+  - Routes responses back

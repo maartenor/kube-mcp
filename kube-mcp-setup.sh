@@ -24,6 +24,11 @@ if [[ "$1" == "-h" || "$1" == "--help" ]]; then
     echo "  $0                          # Uses defaults: mcp-viewer, mcp"
     echo "  $0 my-user                  # Uses: my-user, mcp"
     echo "  $0 my-user my-namespace     # Uses: my-user, my-namespace"
+    echo ""
+    echo "Pre-requisites:"
+    echo "  - kubectl must be installed and configured"
+    echo "  - The Kubernetes cluster must be accessible"
+    echo "  - The local user must have permissions to create namespaces and RBAC resources using kubectl"
     exit 0
 fi
 
